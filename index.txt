@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Unit 1 & 2 — Interactive practice (Hungarian learners)</title>
+<style>
+  :root{--yellow:#ffd500;--dark:#222}
+  body{font-family:Inter, Arial, sans-serif;line-height:1.4;background:#f6f7fb;color:#111;padding:20px}
+  header{background:linear-gradient(90deg,var(--yellow),#ffe680);padding:18px;border-radius:10px;box-shadow:0 4px 12px rgba(0,0,0,.06);margin-bottom:18px}
+  header h1{margin:0;font-size:20px}
+  header p{margin:6px 0 0;color:#333}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+  .card{background:white;padding:14px;border-radius:10px;box-shadow:0 2px 8px rgba(16,24,40,.06)}
+  label{display:block;margin:.4rem 0;font-weight:600}
+  .options button{margin:6px 6px 6px 0;padding:8px 10px;border-radius:8px;border:1px solid #ddd;background:#fff;cursor:pointer}
+  .options button.selected{border-color:#2b6cb0;background:#e8f0ff}
+  input[type=text]{width:100%;padding:8px;border-radius:6px;border:1px solid #ccc}
+  .small{font-size:13px;color:#555}
+  .actions{display:flex;gap:8px;align-items:center;margin-top:12px}
+  .btn{background:#2b6cb0;color:white;padding:8px 12px;border-radius:8px;border:none;cursor:pointer}
+  .btn.secondary{background:#666}
+  .result{margin-top:10px;padding:8px;border-radius:6px}
+  .correct{background:#e6ffed;border:1px solid #99e6b8;color:#0a6b2b}
+  .wrong{background:#fff0f0;border:1px solid #f3b0b0;color:#a12b2b}
+  .match-row{display:flex;gap:8px;align-items:center;margin:.5rem 0}
+  .draggable{padding:6px 8px;border-radius:6px;border:1px dashed #bbb;background:#fafafa;cursor:grab}
+  footer{margin-top:16px;font-size:13px;color:#444}
+</style>
+</head>
+<body>
+<header>
+  <h1>Grammar & Vocabulary — Units 1 & 2</h1>
+  <p class="small">Short interactive worksheet adapted for Hungarian learners (magyar segédletek). Click answers and then "Check answers". Good luck! ✅</p>
+</header>
+
+<div class="grid">
+  <!-- Section 1: a / an -->
+  <section class="card" id="section-a-an">
+    <h3>1. Choose <em>a</em> or <em>an</em> (Cikkek)</h3>
+    <p class="small">(Tip: magyarul: egy + magánhangzó -> <em>an</em>)</p>
+    <ol>
+      <li>It's <span class="blank"> <button data-q="a1" data-val="an" class="options-btn">a</button><button data-q="a1" data-val="an" class="options-btn">an</button></span> <input type="hidden" id="a1" value="" /></li>
+    </ol>
+    <p class="small">(We will show several words below for practice)</p>
+    <div>
+      <label>1. _____ artist</label>
+      <div class="options" data-name="a1">
+        <button data-val="a">a</button><button data-val="an">an</button>
+      </div>
+      <label>2. _____ engineer</label>
+      <div class="options" data-name="a2"><button data-val="a">a</button><button data-val="an">an</button></div>
+      <label>3. _____ explorer</label>
+      <div class="options" data-name="a3"><button data-val="a">a</button><button data-val="an">an</button></div>
+      <label>4. _____ writer</label>
+      <div class="options" data-name="a4"><button data-val="a">a</button><button data-val="an">an</button></div>
+    </div>
+    <div class="actions">
+      <button class="btn" onclick="checkA()">Check</button>
+      <div id="resA" class="result" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- Section 2: contractions and short forms -->
+  <section class="card" id="section-contractions">
+    <h3>2. Complete with <em>I'm/You're/He's/She's/It's</em> (Rövidítések)</h3>
+    <p class="small">Type the correct contraction. (példa: I am → I'm)</p>
+    <ol>
+      <li>_____ from India. (<input id="c1" type="text" placeholder="I'm / He's / She's" />)</li>
+      <li>_____ a student. (<input id="c2" type="text" placeholder="You're / I'm" />)</li>
+      <li>_____ a photographer. (<input id="c3" type="text" placeholder="He's / She's / I'm" />)</li>
+    </ol>
+    <div class="actions">
+      <button class="btn" onclick="checkC()">Check</button>
+      <div id="resC" class="result"></div>
+    </div>
+  </section>
+
+  <!-- Section 3: jobs matching (scrambled) -->
+  <section class="card" id="section-jobs">
+    <h3>3. Jobs — unscramble and match (Foglalatosságok)</h3>
+    <p class="small">Drag the words to the correct job image name. (For fun we use words from the page images)</p>
+    <div class="match-row">
+      <div class="draggable" draggable="true" data-word="explorer">explorer</div>
+      <div class="draggable" draggable="true" data-word="writer">writer</div>
+      <div class="draggable" draggable="true" data-word="engineer">engineer</div>
+    </div>
+    <div style="display:flex;gap:10px;align-items:center;margin-top:10px;">
+      <div style="flex:1">
+        <div style="padding:8px;border:1px solid #eee;border-radius:8px;min-height:44px" data-drop="box1">Drop for 1 (camera icon)</div>
+        <p class="small">1 — camera / photographer</p>
+      </div>
+      <div style="flex:1">
+        <div style="padding:8px;border:1px solid #eee;border-radius:8px;min-height:44px" data-drop="box2">Drop for 2 (map / explorer)</div>
+        <p class="small">2 — map / explorer</p>
+      </div>
+      <div style="flex:1">
+        <div style="padding:8px;border:1px solid #eee;border-radius:8px;min-height:44px" data-drop="box3">Drop for 3 (gears / engineer)</div>
+        <p class="small">3 — gears / engineer</p>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn" onclick="checkJobs()">Check</button>
+      <div id="resJ" class="result"></div>
+    </div>
+  </section>
+
+  <!-- Section 4: nationalities and countries (fill) -->
+  <section class="card" id="section-nat">
+    <h3>4. Nationalities (Nemzetiségek)</h3>
+    <p class="small">Write the nationality for each country. (short form allowed)</p>
+    <ol>
+      <li>Sally is from Australia. She's <input id="n1" type="text" placeholder="Australian" /></li>
+      <li>Yoko is from Japan. She's <input id="n2" type="text" placeholder="Japanese" /></li>
+      <li>Pilar is from Mexico. She's <input id="n3" type="text" placeholder="Mexican" /></li>
+      <li>Jack is from Great Britain. He's <input id="n4" type="text" placeholder="British" /></li>
+    </ol>
+    <div class="actions">
+      <button class="btn" onclick="checkN()">Check</button>
+      <div id="resN" class="result"></div>
+    </div>
+  </section>
+
+  <!-- Section 5: plurals -->
+  <section class="card" id="section-plurals">
+    <h3>5. Plurals — write plural forms (Többes szám)</h3>
+    <p class="small">Change the noun to plural.</p>
+    <ol>
+      <li>lake → <input id="p1" type="text" placeholder="lakes" /></li>
+      <li>country → <input id="p2" type="text" placeholder="countries" /></li>
+      <li>photo → <input id="p3" type="text" placeholder="photos" /></li>
+      <li>island → <input id="p4" type="text" placeholder="islands" /></li>
+    </ol>
+    <div class="actions">
+      <button class="btn" onclick="checkP()">Check</button>
+      <div id="resP" class="result"></div>
+    </div>
+  </section>
+
+  <!-- Section 6: forming questions -->
+  <section class="card" id="section-questions">
+    <h3>6. Make questions — put the words in order (Kérdések)</h3>
+    <p class="small">Re-order to make a correct question.</p>
+    <ol>
+      <li>hot / you / Are / ? → <input id="q1" type="text" placeholder="Are you hot?" /></li>
+      <li>from / she / Russia / Is / ? → <input id="q2" type="text" placeholder="Is she from Russia?" /></li>
+      <li>a / they / on / Are / boat / ? → <input id="q3" type="text" placeholder="Are they on a boat?" /></li>
+    </ol>
+    <div class="actions">
+      <button class="btn" onclick="checkQ()">Check</button>
+      <div id="resQ" class="result"></div>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <p class="small">Tippek magyarul: useztess a/an szabály: magánhangzóval kezdődő szó előtt <em>an</em>. Rövidítések: <em>I am → I'm, You are → You're</em>. Good practice is repetition — jó gyakorlást!</p>
+</footer>
+
+<script>
+// Utilities
+function mark(el,ok,msg){ el.className = ok? 'result correct':'result wrong'; el.textContent = msg; }
+
+// Section A: a/an
+const aAnswers = { a1: 'an', a2: 'an', a3: 'an', a4: 'a' };// artist (an), engineer (an), explorer (an), writer (a)
+document.querySelectorAll('[data-name^="a"]').forEach(div=>{
+  div.querySelectorAll('button').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      // toggle selection inside this div
+      div.querySelectorAll('button').forEach(b=>b.classList.remove('selected'));
+      btn.classList.add('selected');
+      div.dataset.value = btn.dataset.val;
+    });
+  });
+});
+function checkA(){
+  let score=0, total=4;
+  for(let i=1;i<=4;i++){
+    const div=document.querySelector(`[data-name=a${i}]`);
+    const val=div.dataset.value || '';
+    if(val===aAnswers['a'+i]) score++;
+  }
+  const el=document.getElementById('resA');
+  mark(el, score===total, `You got ${score} of ${total}.`);
+}
+
+// Section C: contractions
+function checkC(){
+  const answers={'c1':'I\'m','c2':'You\'re','c3':'He\'s'};
+  // Accept multiple reasonable answers
+  const user1=document.getElementById('c1').value.trim();
+  const user2=document.getElementById('c2').value.trim();
+  const user3=document.getElementById('c3').value.trim();
+  let score=0;
+  if(["I'm","Im","I m","i'm"].includes(user1)) score++;
+  if(["You're","Youre","You\'re","you're","youre"].includes(user2)) score++;
+  if(["He's","Hes","He\'s","he's","hes"].includes(user3)) score++;
+  const el=document.getElementById('resC');
+  mark(el, score===3, `You got ${score} of 3.`);
+}
+
+// Drag & drop for jobs
+let dragged=null;
+document.querySelectorAll('.draggable').forEach(d=>{
+  d.addEventListener('dragstart', e=>{ dragged=d; setTimeout(()=>d.style.opacity='0.4',0); });
+  d.addEventListener('dragend', e=>{ d.style.opacity='1'; });
+});
+
+document.querySelectorAll('[data-drop]').forEach(box=>{
+  box.addEventListener('dragover', e=>e.preventDefault());
+  box.addEventListener('drop', e=>{
+    e.preventDefault();
+    if(dragged){
+      box.textContent = dragged.dataset.word;
+      box.dataset.value = dragged.dataset.word;
+    }
+  });
+});
+function checkJobs(){
+  // Expected: box1 -> writer/photographer (we accept writer or photographer), box2 -> explorer, box3 -> engineer
+  const b1=document.querySelector('[data-drop="box1"]').dataset.value || '';
+  const b2=document.querySelector('[data-drop="box2"]').dataset.value || '';
+  const b3=document.querySelector('[data-drop="box3"]').dataset.value || '';
+  let score=0;
+  if(['writer','photographer','camera'].includes(b1)) score++;
+  if(b2==='explorer') score++;
+  if(b3==='engineer') score++;
+  const el=document.getElementById('resJ');
+  mark(el, score===3, `You got ${score} of 3.`);
+}
+
+// Nationalities
+function normalize(s){return s.trim().toLowerCase().replace(/[^a-z]/g,'');}
+function checkN(){
+  const answers=['australian','japanese','mexican','british'];
+  let score=0;
+  for(let i=1;i<=4;i++){
+    const v=normalize(document.getElementById('n'+i).value);
+    if(v===answers[i-1]) score++;
+  }
+  mark(document.getElementById('resN'), score===4, `You got ${score} of 4.`);
+}
+
+// Plurals
+function checkP(){
+  const answers=['lakes','countries','photos','islands'];
+  let score=0;
+  for(let i=1;i<=4;i++){
+    const v=normalize(document.getElementById('p'+i).value);
+    if(v===answers[i-1]) score++;
+  }
+  mark(document.getElementById('resP'), score===4, `You got ${score} of 4.`);
+}
+
+// Questions
+function checkQ(){
+  const answers=['are you hot','is she from russia','are they on a boat'];
+  let score=0;
+  for(let i=1;i<=3;i++){
+    const v=normalize(document.getElementById('q'+i).value);
+    if(v===answers[i-1]) score++;
+  }
+  mark(document.getElementById('resQ'), score===3, `You got ${score} of 3.`);
+}
+
+</script>
+</body>
+</html>
